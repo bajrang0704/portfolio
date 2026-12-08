@@ -35,7 +35,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-3 sm:p-8"
           onClick={onClose}
         >
           {/* Dimming backdrop */}
@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               <X size={16} />
             </button>
 
-            <div className="p-8 pt-10">
+            <div className="p-5 pt-10 sm:p-8 sm:pt-10">
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.categories.map((cat) => (
                   <span
@@ -76,11 +76,20 @@ export default function ProjectModal({ project, onClose }: Props) {
               </div>
 
               <h3
-                className="text-2xl font-bold text-[#171717] mb-4 pr-8"
+                className={`text-2xl font-bold text-[#171717] pr-8 ${project.meta ? "mb-2" : "mb-4"}`}
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {project.title}
               </h3>
+
+              {project.meta && (
+                <p
+                  className="text-[#2563EB] text-sm mb-4"
+                  style={{ fontFamily: "var(--font-code)" }}
+                >
+                  {project.meta}
+                </p>
+              )}
 
               <p
                 className="text-[#171717]/65 leading-relaxed mb-6"
@@ -138,8 +147,8 @@ export default function ProjectModal({ project, onClose }: Props) {
                 </div>
               )}
 
-              {(project.githubUrl || project.liveUrl) && (
-                <div className="flex gap-3">
+              {(project.githubUrl || (project.links && project.links.length > 0)) && (
+                <div className="flex flex-wrap gap-3">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
@@ -151,9 +160,10 @@ export default function ProjectModal({ project, onClose }: Props) {
                       <GitHubIcon size={15} /> GitHub
                     </a>
                   )}
-                  {project.liveUrl && (
+                  {project.links?.map((link) => (
                     <a
-                      href={project.liveUrl}
+                      key={link.url}
+                      href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 px-4 py-2 rounded-full text-sm text-white font-semibold transition-all"
@@ -162,9 +172,9 @@ export default function ProjectModal({ project, onClose }: Props) {
                         fontFamily: "var(--font-body)",
                       }}
                     >
-                      <ExternalLink size={15} /> Live Demo
+                      <ExternalLink size={15} /> {link.label}
                     </a>
-                  )}
+                  ))}
                 </div>
               )}
             </div>

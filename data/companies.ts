@@ -1,21 +1,77 @@
 export type Company = {
   name: string;
-  // Drop the logo file in public/logos/ and set the path here, e.g.
-  // "/logos/syncai.png". Leave unset to show the name as text until
-  // the logo is ready — CompaniesMarquee falls back automatically.
+  // Logo file in public/logos/, e.g. "/logos/syncai.png".
   logo?: string;
-  // The company's website. When set, clicking the logo opens it in a
-  // new tab. Leave unset to keep the logo non-clickable.
+  // The company's website.
   url?: string;
+  // What was built for them, shown on the "Clients" tiles. A tile opens
+  // projectId's details if set, otherwise the company's website.
+  work?: string;
+  projectId?: number;
 };
 
+// Order here is the display order of the client tiles (and of the projects
+// in data/projects.ts, which follow the same order).
 export const companies: Company[] = [
-  { name: "SyncAI", logo: "/logos/syncai.jpg", url: "https://www.syncai.company/" },
-  { name: "Resonira Technologies", logo: "/logos/Resonira.png", url: "https://resonira.com/" },
-  { name: "Web3Today", logo: "/logos/web3today.jpg", url: "https://www.web3today.io/" },
-  { name: "Cognito Advisory", logo: "/logos/CognitoAdvisory.png", url: "https://cognitoadvisory.com/about/" },
-  { name: "Cognito Energy", logo: "/logos/CognitoEnergy.png", url: "https://cognitoenergy.com/" },
-  { name: "Houspire", logo: "/logos/Houspire.png", url: "https://houspire.ai/" },
-  { name: "Capabl", logo: "/logos/capabl.avif", url: "https://www.capabl.in/" },
-  { name: "Roastery", logo: "/logos/Roastery.webp", url: "https://roasterycoffee.co.in/" },
+  {
+    name: "Roastery",
+    logo: "/logos/Roastery.webp",
+    url: "https://roasterycoffee.co.in/",
+    work: "Cafe intelligence dashboard",
+    projectId: 8,
+  },
+  {
+    name: "Capabl",
+    logo: "/logos/capabl.avif",
+    url: "https://www.capabl.in/",
+    work: "AI teaching at engineering colleges",
+    projectId: 11,
+  },
+  {
+    name: "Siri Sampada",
+    logo: "/logos/siri-sampada.svg",
+    work: "Ilapur Desk: legal document automation for 2,000 plots",
+    projectId: 4,
+  },
+  {
+    name: "Cognito Advisory",
+    logo: "/logos/CognitoAdvisory.png",
+    url: "https://cognitoadvisory.com/about/",
+    work: "RERA documentation automation platform",
+    projectId: 1,
+  },
+  {
+    name: "Houspire",
+    logo: "/logos/Houspire.png",
+    url: "https://houspire.ai/",
+    work: "Internal platform",
+    projectId: 9,
+  },
+  {
+    name: "Cognito Energy",
+    logo: "/logos/CognitoEnergy.png",
+    url: "https://cognitoenergy.com/",
+    work: "Generator simulation and optimisation pipeline",
+    projectId: 5,
+  },
+  {
+    name: "Web3Today",
+    logo: "/logos/web3today.jpg",
+    url: "https://www.web3today.io/",
+    work: "AI video and research agents",
+    projectId: 10,
+  },
+  {
+    name: "SyncAI",
+    logo: "/logos/syncai.jpg",
+    url: "https://www.syncai.company/",
+    work: "AI engineering: multi-agent systems, voice bots and websites",
+  },
+  {
+    name: "Resonira Technologies",
+    logo: "/logos/Resonira.png",
+    url: "https://resonira.com/",
+    work: "Website, ERP systems and voice bots",
+    projectId: 7,
+  },
 ];

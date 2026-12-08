@@ -18,7 +18,7 @@ export default function SkillsSection() {
     : skillGroups;
 
   return (
-    <section id="skills" className="py-24 lg:py-32 relative bg-[#FFFFFF] grid-bg">
+    <section id="skills" className="py-16 sm:py-24 lg:py-32 relative bg-[#FFFFFF] grid-bg">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, transparent 15%, transparent 85%, rgba(255,255,255,0.9) 100%)" }}

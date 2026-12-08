@@ -3,15 +3,13 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "2+", label: "Year Professional Experience" },
-  { value: "10+", label: "AI Projects Shipped" },
-  { value: "7+", label: "Freelance Clients" },
+  { value: "2", label: "Years Professional Experience" },
   { value: "80%", label: "Manual Work Eliminated for Clients" },
 ];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 lg:py-32 relative overflow-hidden bg-[#F5F5F5]">
+    <section id="about" className="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-[#F5F5F5]">
       <div
         className="absolute top-0 right-0 w-96 h-96 opacity-20 pointer-events-none"
         style={{
@@ -45,11 +43,11 @@ export default function AboutSection() {
               style={{ fontFamily: "var(--font-body)" }}
             >
               <p>
-                I&apos;m Prabanjan — an AI Engineer based in Hyderabad with 1+ year of experience
+                I&apos;m Prabanjan — an AI Engineer based in Hyderabad with about 2 years of experience
                 building AI-powered applications that solve real business problems.
               </p>
               <p>
-                At <span className="text-[#2563EB] font-semibold">Sync AI Technologies</span>, I architect and ship end-to-end AI systems: RAG
+                For my clients, I architect and ship end-to-end AI systems: RAG
                 knowledge bases, LLM automation workflows, compliance tools, and intelligent
                 agents — using LangChain, FastAPI, Gemini, Groq, and more.
               </p>
