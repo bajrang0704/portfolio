@@ -1,9 +1,11 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import CompaniesMarquee from "@/components/CompaniesMarquee";
 import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
+import ClientsSection from "@/components/ClientsSection";
+import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -12,10 +14,12 @@ export default function Home() {
     <main className="min-h-screen bg-[#FFFFFF] overflow-x-hidden">
       <Navbar />
       <HeroSection />
-      <CompaniesMarquee />
+      <ClientsSection />
       <AboutSection />
-      <SkillsSection />
+      <ServicesSection />
       <ProjectsSection />
+      <SkillsSection />
+      <EducationSection />
       <ContactSection />
       <Footer />
     </main>

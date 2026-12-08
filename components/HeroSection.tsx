@@ -19,7 +19,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden grid-bg bg-[#FFFFFF]"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden grid-bg bg-[#FFFFFF] pt-28 pb-24 sm:pt-32"
     >
       {/* Floating gradient orbs — soft on light bg */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -79,37 +79,44 @@ export default function HeroSection() {
             className="text-[#6B7280] text-base sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed mb-2"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            AI Engineer · Full-Stack Developer · LLM Systems Architect
+            Freelance AI Engineer · Full-Stack Developer
           </p>
           <p
             className="text-[#6B7280]/80 text-sm sm:text-base max-w-xl mx-auto leading-relaxed"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Turning complex problems into intelligent software — from RAG pipelines
-            to real-time automation, I ship products that scale.
+            I help companies replace manual work with AI agents, document
+            automation, dashboards and full-stack products, from idea to live deployment.
           </p>
         </motion.div>
 
         {/* CTA Buttons */}
         <motion.div
           {...fadeUp(0.7)}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-10 max-w-sm sm:max-w-none mx-auto"
         >
           <button
-            onClick={() => scrollTo("#projects")}
-            className="btn-shimmer flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm transition-all duration-300 shadow-[0_4px_20px_rgba(37,99,235,0.4)] hover:shadow-[0_6px_30px_rgba(37,99,235,0.5)]"
+            onClick={() => scrollTo("#contact")}
+            className="btn-shimmer flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm transition-all duration-300 shadow-[0_4px_20px_rgba(37,99,235,0.4)] hover:shadow-[0_6px_30px_rgba(37,99,235,0.5)]"
             style={{
               background: "#2563EB",
               fontFamily: "var(--font-body)",
             }}
           >
-            View My Work
+            Start a Project
             <ArrowRight size={16} />
+          </button>
+          <button
+            onClick={() => scrollTo("#projects")}
+            className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm border border-[#2563EB]/40 text-[#2563EB] hover:bg-[#2563EB]/5 transition-all duration-300"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            View Client Work
           </button>
           <a
             href="/resume.pdf"
             download
-            className="flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm border border-[#171717]/20 text-[#171717] hover:border-[#2563EB] hover:text-[#2563EB] hover:bg-[#2563EB]/5 transition-all duration-300"
+            className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm border border-[#171717]/20 text-[#171717] hover:border-[#2563EB] hover:text-[#2563EB] hover:bg-[#2563EB]/5 transition-all duration-300"
             style={{ fontFamily: "var(--font-body)" }}
           >
             <Download size={16} />
@@ -119,7 +126,7 @@ export default function HeroSection() {
 
         {/* Social Links */}
         <motion.div
-          {...fadeUp(0.85)}
+          {...fadeUp(0.9)}
           className="flex items-center justify-center gap-5 mt-10"
         >
           {[

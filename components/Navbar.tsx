@@ -5,8 +5,10 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Clients", href: "#clients" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -55,7 +57,7 @@ export default function Navbar() {
         </button>
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <button
               key={link.href}
@@ -75,20 +77,29 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-[#6B7280] hover:text-[#171717] transition-colors"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile: Hire Me + hamburger */}
+        <div className="lg:hidden flex items-center gap-3">
+          <button
+            onClick={() => scrollTo("#contact")}
+            className="px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-[#2563EB] shadow-[0_2px_10px_rgba(37,99,235,0.35)]"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Hire Me
+          </button>
+          <button
+            className="text-[#6B7280] hover:text-[#171717] transition-colors"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile drawer */}
       <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          menuOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+        className={`lg:hidden transition-all duration-300 overflow-hidden ${
+          menuOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <div className="bg-white/95 backdrop-blur-md border-b border-[#171717]/8 px-6 py-4 flex flex-col gap-4">
@@ -101,12 +112,6 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
-          <button
-            onClick={() => scrollTo("#contact")}
-            className="self-start px-5 py-2 rounded-full text-sm font-semibold border border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-all"
-          >
-            Hire Me
-          </button>
         </div>
       </div>
     </nav>

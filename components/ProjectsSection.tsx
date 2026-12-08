@@ -1,21 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects, filterTabs, type Project } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
+import { OPEN_PROJECT_EVENT } from "@/lib/openProject";
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  // Other sections (e.g. Services) can open a project by id.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<number>).detail;
+      const project = projects.find((p) => p.id === id);
+      if (project) setSelectedProject(project);
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpen);
+  }, []);
 
   const filtered = activeFilter === "All"
     ? projects
     : projects.filter((p) => p.categories.includes(activeFilter));
 
   return (
-    <section id="projects" className="py-24 lg:py-32 relative bg-[#F5F5F5]">
+    <section id="projects" className="py-16 sm:py-24 lg:py-32 relative bg-[#F5F5F5]">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -28,13 +40,13 @@ export default function ProjectsSection() {
             className="text-4xl lg:text-5xl font-black text-[#171717] mb-3"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Projects That Ship
+            Client Work
           </h2>
           <p
             className="text-[#6B7280] text-base lg:text-lg max-w-xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            From AI systems to full-stack products — built to solve real problems
+            AI systems, automation and full-stack products delivered for companies in real estate, energy, food &amp; beverage and education
           </p>
         </motion.div>
 
