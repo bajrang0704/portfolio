@@ -60,6 +60,15 @@ export default function ClientsSection() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5 flex-1">
+                  {company.current && (
+                    <span
+                      className="self-start inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] tracking-wide uppercase border border-[#60A5FA]/50 text-[#93C5FD] bg-[#2563EB]/15"
+                      style={{ fontFamily: "var(--font-code)" }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] animate-pulse" />
+                      Current company
+                    </span>
+                  )}
                   <span
                     className="text-white text-sm sm:text-base font-semibold leading-snug"
                     style={{ fontFamily: "var(--font-display)" }}
@@ -81,6 +90,7 @@ export default function ClientsSection() {
             );
 
             const tileClass =
+              (company.current ? "ring-1 ring-[#2563EB]/70 " : "") +
               "group relative h-full w-full text-left rounded-xl p-3 sm:p-4 flex flex-col gap-3 sm:gap-4 border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-[#2563EB]/60 transition-all duration-300";
 
             return (

@@ -8,6 +8,8 @@ export type Company = {
   // projectId's details if set, otherwise the company's website.
   work?: string;
   projectId?: number;
+  // Marks the company I currently work at (highlighted tile).
+  current?: boolean;
 };
 
 // Order here is the display order of the client tiles (and of the projects
@@ -66,6 +68,8 @@ export const companies: Company[] = [
     logo: "/logos/syncai.jpg",
     url: "https://www.syncai.company/",
     work: "AI engineering: multi-agent systems, voice bots and websites",
+    projectId: 12,
+    current: true,
   },
   {
     name: "Resonira Technologies",
