@@ -89,7 +89,16 @@ export const projects: Project[] = [
     accentColor: "cyan",
     shortDescription:
       "Internal platform that manages documentation and certification for 230+ real estate projects, automating work that used to take hours per project.",
-    techStack: ["Prisma", "PostgreSQL", "JWT", "AWS S3", "Chrome Extension"],
+    techStack: [
+      "TypeScript",
+      "Node.js",
+      "Prisma",
+      "PostgreSQL",
+      "JWT",
+      "AWS S3",
+      "Docker",
+      "Chrome Extension",
+    ],
     highlights: [
       "Project registration, compliance tracking, AI certificate generation, and dashboards for promoters and employees",
       "Role-based dashboards with JWT auth, Prisma/PostgreSQL and AWS S3, plus a Chrome extension that auto-fills government portal submissions",
@@ -165,13 +174,39 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 12,
+    title: "Sync AI Technologies: LLM Products, Agents and Automation",
+    meta: "Sync AI Technologies · AI Engineer · Jan 2025 – Present",
+    categories: ["AI/ML", "Automation"],
+    accentColor: "cyan",
+    shortDescription:
+      "Build and ship LLM-powered client products end to end using RAG, embeddings, tool calling and prompt engineering, delivering multiple projects to production.",
+    techStack: [
+      "OpenAI",
+      "Claude",
+      "Gemini",
+      "Groq",
+      "Ollama",
+      "Docker",
+      "GitHub Actions",
+      "Redis",
+      "AWS S3",
+    ],
+    highlights: [
+      "Integrate OpenAI, Claude, Gemini and Groq APIs, and run local LLMs with Ollama for private, low-cost document summarization and reasoning",
+      "Automated RERA compliance and certificate generation with AI, cutting manual processing time by 80%",
+      "Deploy with Docker, GitHub Actions CI/CD and Linux VPS, using Redis caching and AWS S3 for fast, reliable services",
+    ],
+    links: [{ label: "Sync AI", url: "https://www.syncai.company/" }],
+  },
+  {
     id: 2,
     title: "RERA Case Retrieval Assistant (RAG)",
     categories: ["AI/ML"],
     accentColor: "violet",
     shortDescription:
       "Collects RERA judgements and orders and finds past cases similar to a new one, so legal teams can review precedents in minutes instead of hours.",
-    techStack: ["Python", "LangChain", "ChromaDB", "Embeddings", "LLM APIs"],
+    techStack: ["Python", "FastAPI", "LangChain", "ChromaDB", "Embeddings", "LLM APIs"],
     highlights: [
       "End-to-end pipeline: document ingestion, chunking, embeddings in ChromaDB, semantic search, and LLM answers that cite the source orders",
     ],
